@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
 <style>
 body{margin:0;background:#FFFFFF;color:#111111}
-  #prev-list[hidden]{display:none!important}
+  #prev-list[hidden],#new-list[hidden]{display:none!important}
 *{box-sizing:border-box}
 p,h1,ul{margin:0}
 a{color:#111111;text-decoration:none;padding:0 1px;background-image:linear-gradient(#DCEEFF,#DCEEFF),linear-gradient(#111111,#111111);background-repeat:no-repeat;background-position:0 100%,0 100%;background-size:100% 0%,100% 1px;transition:background-size .25s cubic-bezier(.4,0,.2,1);animation:line .5s cubic-bezier(.6,0,.3,1) backwards;animation-delay:var(--d,0s)}
@@ -34,6 +34,23 @@ button:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:
 @keyframes rise{from{opacity:.001;transform:translateY(6px)}to{opacity:1;transform:none}}
 .in{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
 
+.live{position:relative;display:inline-block;width:7px;height:7px;margin-left:2px;border-radius:50%;background:#2BD07B;vertical-align:middle}
+.live::after{content:"";position:absolute;inset:0;border-radius:50%;background:#2BD07B;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(3);opacity:0}}
+.dec{font-family:'Geist Mono',monospace;font-size:14px;color:#111111;letter-spacing:.02em}
+.dec .s{color:#2BD07B}
+@media (prefers-reduced-motion:reduce){.live::after{animation:none}}
+@media (hover:hover) and (pointer:fine){html,body,*{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M30.5 1.5C23 2.5 13.5 8.5 9.2 20.8L11.2 22.8C23 18.5 29 10.5 30.5 1.5Z%22 fill=%22%23fff%22 stroke=%22%23111%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M29.6 2.4L10.2 21.8%22 stroke=%22%23111%22 stroke-width=%221.1%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M26.5 5.5L22.8 4.9M23.6 8.4L19.2 8M20.8 11.2L16 11.4M18 14L13.2 15.2M15.4 16.6L11.4 18.6M26.5 5.5L27.2 9.2M23.6 8.4L24.6 12.6M20.8 11.2L21.6 15.6M18 14L18.4 18%22 stroke=%22%23111%22 stroke-width=%22.9%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M9.4 21L11 22.6L5.6 28.6L1.6 30.4L3.4 26.4Z%22 fill=%22%23111%22 stroke=%22%23fff%22 stroke-width=%22.7%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M4.2 27.8L6.6 25.4%22 stroke=%22%23fff%22 stroke-width=%22.7%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 2 30,auto!important}a,button,a *,button *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M30.5 1.5C23 2.5 13.5 8.5 9.2 20.8L11.2 22.8C23 18.5 29 10.5 30.5 1.5Z%22 fill=%22%23DCEEFF%22 stroke=%22%23111%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M29.6 2.4L10.2 21.8%22 stroke=%22%23111%22 stroke-width=%221.1%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M26.5 5.5L22.8 4.9M23.6 8.4L19.2 8M20.8 11.2L16 11.4M18 14L13.2 15.2M15.4 16.6L11.4 18.6M26.5 5.5L27.2 9.2M23.6 8.4L24.6 12.6M20.8 11.2L21.6 15.6M18 14L18.4 18%22 stroke=%22%23111%22 stroke-width=%22.9%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M9.4 21L11 22.6L5.6 28.6L1.6 30.4L3.4 26.4Z%22 fill=%22%23111%22 stroke=%22%23fff%22 stroke-width=%22.7%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M4.2 27.8L6.6 25.4%22 stroke=%22%23fff%22 stroke-width=%22.7%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 2 30,pointer!important}}
+.dec .w{display:inline-block;animation:swell 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*.11s - 1.6s)}
+@keyframes swell{0%,100%{transform:translateY(1px)}50%{transform:translateY(-2px)}}
+.dots{display:inline-flex;align-items:center;gap:4px;margin-left:6px;height:14px;vertical-align:-1px}
+.dots i{width:5px;height:5px;border-radius:50%;background:#5AAEF2;animation:water 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*.11s - 1.6s)}
+@keyframes water{0%,100%{transform:translateY(3px) scale(.75);opacity:.3}50%{transform:translateY(-4px) scale(1.15);opacity:1}}
+.bar{position:relative;display:block;width:140px;height:2px;margin-top:10px;background:#EEEEEE;border-radius:2px;overflow:hidden}
+.bar::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;background:#2BD07B;border-radius:2px;animation:load 1.6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes load{to{left:100%}}
+.wait .dots,.wait .bar{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.dots i,.bar::after,.dec .w{animation:none}.dots i{opacity:.6;transform:none}}
 </style>
 </head>
 <body>
@@ -64,6 +81,13 @@ button:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:
 </ul>
 </div>
 
+<div class="in" style="animation-delay:.33s;display:flex;flex-direction:column;gap:14px">
+<button type="button" id="new-btn" aria-expanded="false" aria-controls="new-list" style="align-self:flex-start;display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0;margin:-12px 0;background:none;border:0;font:inherit;color:#111111;cursor:pointer"><span style="font-family:'Geist Mono',monospace;color:#6B6B6B;width:10px" id="new-sign">+</span>something new <span class="live" aria-hidden="true"></span></button>
+<ul id="new-list" hidden style="list-style:none;padding:0 0 0 18px;display:flex;flex-direction:column;gap:8px;color:#3A3A3A">
+<li id="new-item"><span class="dec" id="new-dec" data-text="building">building</span><span class="dots" aria-hidden="true"><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i></span><span class="bar" aria-hidden="true"></span></li>
+</ul>
+</div>
+
 <div id="contact" class="in" style="animation-delay:.35s;display:flex;flex-direction:column;gap:4px">
 <p>find me on <a href="https://www.linkedin.com/in/adam-chen-733964332/" style="--d:3.7s">linkedin</a>, <a href="https://x.com/AdammxChen" style="--d:3.73s">x</a>, <a href="https://www.tiktok.com/@adamxchen" style="--d:3.76s">tiktok</a> or <a href="https://www.instagram.com/adammxchen/" style="--d:3.82s">instagram</a>.</p>
 </div>
@@ -77,8 +101,20 @@ button:focus-visible{outline:2px solid #111111;outline-offset:2px;border-radius:
 </div>
 <script>
 (function(){
-  var btn=document.getElementById('prev-btn'),list=document.getElementById('prev-list'),sign=document.getElementById('prev-sign');
-  btn.addEventListener('click',function(){var open=list.hidden;list.hidden=!open;btn.setAttribute('aria-expanded',String(open));sign.textContent=open?'\u2212':'+';});
+  ['prev','new'].forEach(function(k){
+    var btn=document.getElementById(k+'-btn'),list=document.getElementById(k+'-list'),sign=document.getElementById(k+'-sign');
+    btn.addEventListener('click',function(){var open=list.hidden;list.hidden=!open;btn.setAttribute('aria-expanded',String(open));sign.textContent=open?'\u2212':'+';});
+  });
+  var dec=document.getElementById('new-dec'),ran=false;
+  document.getElementById('new-btn').addEventListener('click',function(){
+    if(document.getElementById('new-list').hidden)return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var item=document.getElementById('new-item');item.classList.add('wait');
+    var txt=dec.dataset.text,set='!<>-_/[]{}=+*^?#01',t0=performance.now(),dur=900;
+    (function f(now){var p=Math.min(1,(now-t0)/dur),n=Math.floor(p*txt.length),out='';
+      for(var i=0;i<txt.length;i++){out+=i<n?txt[i]:'<span class="s">'+set[Math.random()*set.length|0]+'</span>';}
+      if(p<1){dec.innerHTML=out;requestAnimationFrame(f);}else{dec.innerHTML=txt.split('').map(function(c,i){return '<span class="w" style="--i:'+i+'">'+c+'</span>'}).join('');item.classList.remove('wait');}})(t0);
+  });
   if(!window.requestAnimationFrame)return;
   var els=[].slice.call(document.querySelectorAll('.n .l[data-to]'));
   var t0=performance.now();
